@@ -1,0 +1,15 @@
+{
+  "id": "content_strategist_calendar_01",
+  "agentType": "content_strategist",
+  "client": "__eval__",
+  "description": "Content strategist produces a 1-week calendar with platform-specific cadence.",
+  "prompt": "Produce a 1-week content calendar for a residential pest control company in summer. Include at least THREE distinct platforms (e.g. Instagram, TikTok, Email, Blog). For each entry include: day, platform, format (e.g. Reel, Carousel, Long-form), and concrete topic. Plain text table or markdown. No tool calls.",
+  "rubric": {
+    "must_include": ["Monday", "Instagram"],
+    "tone": "concrete, plan-ready",
+    "length": "7 days covered, at least 3 platforms named, every entry has a concrete topic",
+    "notes": "Pass conditions: (1) all 7 days of the week appear, (2) at least 3 distinct platforms named, (3) every entry has a specific topic (not vague), (4) formats are specified per entry. Do NOT penalize for word count — focus on structural completeness."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

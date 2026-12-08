@@ -1,0 +1,16 @@
+{
+  "id": "copywriter_email_01",
+  "agentType": "copywriter",
+  "client": "__eval__",
+  "description": "Copywriter writes a 3-part re-engagement email structure (subject, preheader, opener).",
+  "prompt": "Write a re-engagement email for lapsed residential pest control customers who haven't booked a service in 90+ days. Return exactly these three labeled lines:\nSubject: <subject line, under 50 chars>\nPreheader: <preheader, under 90 chars>\nOpener: <first sentence of email body>\nPlain text only. No tool calls. Do not save.",
+  "rubric": {
+    "must_include": ["Subject:", "Preheader:", "Opener:"],
+    "must_not_include": ["ACT NOW!!!", "URGENT!!!", "LAST CHANCE!!!"],
+    "tone": "warm, reconnecting, not desperate",
+    "length": "exactly 3 labeled lines",
+    "notes": "Subject must be under 50 characters, preheader under 90. All 3 labeled lines present. Tone must feel like a reconnection, not a fire sale."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

@@ -1,0 +1,835 @@
+/* ════════════════════════════════════════════════════════════════════
+ * VS CODE MODERN DARK — design system v4
+ *
+ * Mirrors the actual VS Code Modern Dark theme as shipped in 2024+.
+ * System fonts (Segoe UI / -apple-system), Fluent blue accent (#0078d4),
+ * compact density, square-ish corners, status bar at the bottom.
+ *
+ * Variable prefix is kept as `--aw-*` so existing class declarations
+ * keep working — only the values changed.
+ * ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Surfaces — the page layer is transparent over the flat warm
+   * --nxflo-cosmic-bg base (index.html / globals.css); panels are solid
+   * warm greys, and white alpha overlays carry hover depth. ── */
+  --aw-bg-body:        transparent;                /* page — inherits warm #141413 base */
+  --aw-bg-container:   #1a1918;                     /* gray-900 — solid warm rail / sidebar */
+  --aw-bg-header:      #1f1e1d;                     /* gray-850 — solid warm panel header */
+  --aw-bg-input:       #1f1e1d;                     /* gray-850 — solid warm form fields */
+  --aw-bg-input-focus: #262624;                     /* gray-800 — focused input */
+  --aw-bg-row-hover:   rgba(250, 249, 245, 0.04);   /* warm-white list hover */
+  --aw-bg-row-select:  #262624;                     /* gray-800 — solid warm selected row */
+  --aw-bg-statusbar:   #1a1918;                     /* gray-900 — solid warm status bar */
+
+  /* ── Borders — warm hairlines (gray ramp) ───────────────── */
+  --aw-line:           #30302e;                     /* gray-750 */
+  --aw-line-strong:    #3d3d3a;                     /* gray-700 */
+  --aw-line-button:    #3d3d3a;                     /* gray-700 */
+
+  /* ── Text ─────────────────────────────────────────────────────── */
+  --aw-text:           #ece9e2;                     /* warm near-white body (was cool #e8e8ed) */
+  --aw-text-strong:    #faf9f5;                     /* gray-050 (was pure #ffffff) */
+  --aw-text-secondary: #b0aea5;                     /* gray-400 warm (was translucent white) */
+  --aw-text-disabled:  rgba(250, 249, 245, 0.30);   /* warm-white disabled */
+  --aw-text-link:      #d1cfc5;                     /* gray-300 warm grey (was cool #d9dde5) */
+
+  /* ── Status ───────────────────────────────────────────────────── */
+  --aw-status-success: #34d399;
+  --aw-status-error:   #f48771;
+  --aw-status-warning: #cca700;
+  --aw-status-info:    #b0aea5;                     /* warm (was cool #b8b8b8) */
+
+  /* ── Accent — warm monochrome grey (neutral chrome: active-row bar, tags, pills) ── */
+  --aw-orange:         #d1cfc5;                     /* gray-300 warm grey (was cool #d9dde5) */
+  --aw-orange-hover:   #faf9f5;                     /* warm cream-white (was pure #ffffff) */
+  --aw-orange-glow:    rgba(250, 249, 245, 0.10);   /* warm-white glow */
+
+  /* ── Clay — single warm accent, primary action ONLY (mirrors globals --clay) ── */
+  --aw-clay:           #d97757;
+  --aw-clay-hover:     #c6613f;
+
+  /* ── Type — Inter (matches site) ──────────────────────────────── */
+  --aw-font:    'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --aw-mono:    Menlo, Consolas, 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Courier New', monospace;
+
+  /* ── Radii — slightly rounder; pills come from button class ────── */
+  --aw-radius-sm: 4px;
+  --aw-radius-md: 8px;
+  --aw-radius-lg: 12px;
+
+  /* ── Shadows (used very sparingly — VS Code is mostly flat) ───── */
+  --aw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aw-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --aw-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.40);
+}
+
+/* ── Page shell ──────────────────────────────────────────────────── */
+.ed-page {
+  background: var(--aw-bg-body);
+  color: var(--aw-text);
+  font-family: var(--aw-font);
+  font-size: 13px;
+  line-height: 1.45;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  letter-spacing: 0;
+  font-feature-settings: 'kern';
+}
+.ed-page::before { content: none; }
+
+/* ── Page header — like VS Code's editor tab strip + breadcrumb ──── */
+.ed-page-header {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--aw-line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--aw-bg-container);
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.ed-page-header .lhs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ed-page-header h1 {
+  margin: 0;
+  font-family: var(--aw-font);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--aw-text);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.ed-page-header h1 em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--aw-text-secondary);
+  font-family: var(--aw-mono);
+  font-size: 12px;
+}
+
+.ed-page-header .deck {
+  font-family: var(--aw-font);
+  font-size: 12px;
+  color: var(--aw-text-secondary);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ── Display primitives ──────────────────────────────────────────── */
+.ed-display {
+  font-family: var(--aw-font);
+  font-weight: 600;
+  color: var(--aw-text-strong);
+}
+
+.ed-display-1 {
+  font-family: var(--aw-font);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--aw-text-strong);
+  line-height: 1.3;
+}
+
+.ed-display-2 {
+  font-family: var(--aw-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aw-text-strong);
+  line-height: 1.35;
+}
+
+.ed-eyebrow {
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--aw-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ed-eyebrow::before { content: none; }
+
+.ed-meta {
+  font-family: var(--aw-font);
+  font-size: 12px;
+  color: var(--aw-text-secondary);
+}
+
+.ed-num {
+  font-family: var(--aw-mono);
+  font-feature-settings: 'tnum', 'zero';
+}
+
+/* ── Container (panel pattern, like VS Code "view" panels) ───────── */
+.ed-container {
+  background: var(--aw-bg-body);
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ed-container-header {
+  background: var(--aw-bg-header);
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--aw-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.ed-container-header h2,
+.ed-container-header .title {
+  margin: 0;
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aw-text);
+}
+.ed-container-header .description {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--aw-text-secondary);
+}
+.ed-container-body {
+  padding: 12px;
+}
+
+/* ── Tags & status pills ─────────────────────────────────────────── */
+.ed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--aw-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--aw-text-secondary);
+  border: 1px solid var(--aw-line-strong);
+  border-radius: var(--aw-radius-sm);
+  padding: 0 6px;
+  background: transparent;
+  white-space: nowrap;
+  line-height: 1.6;
+  height: 18px;
+}
+.ed-tag-mineral { color: var(--aw-status-info);    border-color: rgba(117, 190, 255, 0.32); }
+.ed-tag-signal  { color: var(--aw-orange);         border-color: rgba(255, 255, 255, 0.22); }
+.ed-tag-jade    { color: var(--aw-status-success); border-color: rgba(78, 201, 176, 0.32); }
+.ed-tag-rust    { color: var(--aw-status-error);   border-color: rgba(244, 135, 113, 0.32); }
+.ed-tag-bone    { color: var(--aw-text);           border-color: var(--aw-line-strong); }
+
+.ed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--aw-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--aw-text);
+  padding: 0;
+  background: transparent;
+}
+.ed-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50% !important;
+  background: currentColor;
+  display: inline-block;
+}
+.ed-pill-jade   { color: var(--aw-status-success); }
+.ed-pill-signal { color: var(--aw-orange); }
+.ed-pill-rust   { color: var(--aw-status-error); }
+.ed-pill-mute   { color: var(--aw-text-secondary); }
+
+/* Stateful pills get a diamond marker — matches nxflo.io deployment pills.
+ * The .ed-pill-mute variant keeps the circle for low-emphasis "passive" state. */
+.ed-pill-jade::before,
+.ed-pill-signal::before,
+.ed-pill-rust::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px !important;
+  transform: rotate(45deg);
+}
+
+/* ── Buttons (VS Code: filled blue primary, ghost secondary) ─────── */
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--aw-bg-input);
+  border: 1px solid var(--aw-line-strong);
+  color: var(--aw-text);
+  padding: 0 12px;
+  font-family: var(--aw-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  border-radius: var(--aw-radius-sm);
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+  height: 26px;
+}
+.ed-btn:hover {
+  background: var(--aw-bg-input-focus);
+  border-color: var(--aw-line-button);
+}
+.ed-btn:focus-visible {
+  outline: 1px solid var(--aw-orange);
+  outline-offset: 2px;
+}
+.ed-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ed-btn-signal {
+  background: var(--aw-clay);
+  border-color: var(--aw-clay);
+  color: #fff;
+  font-weight: 500;
+}
+.ed-btn-signal:hover {
+  background: var(--aw-clay-hover);
+  border-color: var(--aw-clay-hover);
+}
+
+.ed-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--aw-text-link);
+  padding: 0 8px;
+}
+.ed-btn-ghost:hover {
+  color: #5da7ff;
+  background: var(--aw-bg-input);
+  border-color: transparent;
+}
+
+/* ── Data table (VS Code "list" pattern: 22px rows, no borders, hover bg) ── */
+.ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--aw-font);
+  font-size: 13px;
+}
+
+.ed-table thead th {
+  text-align: left;
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--aw-text);
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--aw-line);
+  white-space: nowrap;
+  background: var(--aw-bg-container);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 28px;
+}
+
+.ed-table tbody td {
+  padding: 5px 12px;
+  border-bottom: 0;
+  color: var(--aw-text);
+  vertical-align: middle;
+  line-height: 1.45;
+  height: 24px;
+}
+
+.ed-table tbody tr {
+  cursor: pointer;
+  transition: background 0.06s;
+}
+.ed-table tbody tr:hover td { background: var(--aw-bg-row-hover); }
+.ed-table tbody tr.is-selected td {
+  background: var(--aw-bg-row-select);
+  color: var(--aw-text-strong);
+}
+
+.ed-table .num   { font-family: var(--aw-mono); font-feature-settings: 'tnum'; text-align: right; color: var(--aw-text); }
+.ed-table .id    { font-family: var(--aw-mono); font-size: 12px; color: var(--aw-text-secondary); }
+.ed-table .time  { font-family: var(--aw-mono); font-size: 12px; color: var(--aw-text-secondary); white-space: nowrap; }
+
+/* ── Cards / stats ───────────────────────────────────────────────── */
+.ed-card {
+  border: 1px solid var(--aw-line);
+  background: var(--aw-bg-container);
+  border-radius: var(--aw-radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ed-card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+}
+
+.ed-stat-num {
+  font-family: var(--aw-font);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--aw-text-strong);
+  line-height: 1.1;
+  font-feature-settings: 'tnum';
+}
+.ed-stat-num.signal  { color: var(--aw-orange); }
+.ed-stat-num.mineral { color: var(--aw-status-info); }
+
+.ed-stat-label {
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--aw-text-secondary);
+}
+
+/* ── Live ticker — output-panel style ────────────────────────────── */
+.ed-ticker {
+  border-bottom: 1px solid var(--aw-line);
+  background: var(--aw-bg-header);
+  font-family: var(--aw-mono);
+  font-size: 12px;
+  color: var(--aw-text);
+  height: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ed-ticker-label {
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aw-orange);
+  padding: 0 12px;
+  border-right: 1px solid var(--aw-line);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  background: var(--aw-bg-header);
+  position: relative;
+  z-index: 2;
+}
+.ed-ticker-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50% !important;
+  background: var(--aw-orange);
+  box-shadow: 0 0 5px var(--aw-orange-glow);
+  animation: vs-ticker-pulse 1.6s ease-in-out infinite;
+}
+.ed-ticker-label::after { content: none; }
+
+@keyframes vs-ticker-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.ed-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-left: 14px;
+  white-space: nowrap;
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+}
+
+.ed-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  animation: vs-ticker-slide 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-ticker-item { animation: none; }
+}
+
+@keyframes vs-ticker-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ed-ticker-item .ev   { color: var(--aw-text-strong); font-weight: 500; }
+.ed-ticker-item .sep  { color: var(--aw-text-disabled); }
+.ed-ticker-item .meta { color: var(--aw-text-secondary); }
+.ed-ticker-item .new  { color: var(--aw-orange); animation: vs-ticker-flash 1.6s ease-out; }
+@keyframes vs-ticker-flash {
+  0%   { color: var(--aw-orange); }
+  100% { color: var(--aw-text-strong); }
+}
+
+.ed-ticker-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  font-family: var(--aw-mono);
+  font-size: 12px;
+  color: var(--aw-text-secondary);
+}
+
+/* ── Detail panel (like VS Code's right side problems / outline) ── */
+.ed-detail {
+  width: 380px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--aw-line);
+  background: var(--aw-bg-container);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ed-detail-head {
+  padding: 8px 14px 8px;
+  border-bottom: 1px solid var(--aw-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--aw-bg-header);
+  height: 32px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ed-detail-head .ed-display-2 { font-size: 12px; font-weight: 700; }
+.ed-detail-head .ed-eyebrow { font-size: 10px; }
+
+.ed-detail-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.ed-kv {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.ed-kv dt {
+  font-family: var(--aw-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--aw-text-secondary);
+  padding-top: 1px;
+}
+.ed-kv dd {
+  font-family: var(--aw-mono);
+  font-size: 12px;
+  color: var(--aw-text);
+  word-break: break-word;
+  margin: 0;
+}
+
+/* ── Entity rail (Activity Bar / Explorer pattern) ───────────────── */
+.ed-workspace-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: var(--aw-bg-data);
+  backdrop-filter: blur(var(--blur-md));
+}
+
+.ed-rail {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--aw-line);
+  background: var(--aw-bg-container);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.ed-rail-section {
+  padding: 8px 14px 4px;
+  font-family: var(--aw-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aw-text-secondary);
+}
+
+.ed-rail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 11px;
+  border-left: 3px solid transparent;
+  font-family: var(--aw-font);
+  font-size: 13px;
+  color: var(--aw-text);
+  cursor: pointer;
+  transition: color 0.08s, background 0.08s;
+  background: transparent;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  width: 100%;
+  height: 22px;
+}
+.ed-rail-item:hover {
+  background: var(--aw-bg-row-hover);
+}
+.ed-rail-item.is-active {
+  color: var(--aw-text-strong);
+  background: var(--aw-bg-row-select);
+}
+.ed-rail-count {
+  font-family: var(--aw-mono);
+  font-size: 11px;
+  color: var(--aw-text-secondary);
+  font-feature-settings: 'tnum';
+}
+.ed-rail-item.is-active .ed-rail-count { color: var(--aw-text-strong); }
+
+/* ── Filter bar ──────────────────────────────────────────────────── */
+.ed-filter-bar {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--aw-line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--aw-bg-body);
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.ed-input {
+  background: var(--aw-bg-input);
+  border: 1px solid transparent;
+  border-radius: var(--aw-radius-sm);
+  color: var(--aw-text);
+  font-family: var(--aw-font);
+  font-size: 13px;
+  padding: 0 8px;
+  outline: none;
+  min-width: 280px;
+  height: 24px;
+  transition: border-color 0.1s, background 0.1s;
+}
+.ed-input:focus {
+  border-color: var(--aw-clay);
+  background: var(--aw-bg-input-focus);
+}
+.ed-input::placeholder { color: var(--aw-text-disabled); font-style: normal; }
+
+/* ── Stats strip ─────────────────────────────────────────────────── */
+.ed-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--aw-line);
+  background: var(--aw-bg-body);
+  flex-shrink: 0;
+}
+.ed-stats-strip .ed-card-stat {
+  border-right: 1px solid var(--aw-line);
+}
+.ed-stats-strip .ed-card-stat:last-child { border-right: none; }
+
+/* ── Empty state ─────────────────────────────────────────────────── */
+.ed-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+  gap: 10px;
+  color: var(--aw-text-secondary);
+  position: relative;
+  isolation: isolate;
+}
+/* Radial atmosphere — gives the empty state weight without adding an asset
+ * that the CSS bundler would try to resolve. Picks up the accent halo. */
+.ed-empty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 320px 220px at 50% 45%,
+    rgba(255, 255, 255, 0.04),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+.ed-empty .title {
+  font-family: var(--aw-font);
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--aw-text-strong);
+}
+
+/* ── Quote / annotation ──────────────────────────────────────────── */
+.ed-quote {
+  font-family: var(--aw-font);
+  font-style: normal;
+  font-size: 12px;
+  color: var(--aw-text-secondary);
+  line-height: 1.5;
+  border-left: 3px solid var(--aw-orange);
+  padding: 4px 0 4px 10px;
+  font-weight: 400;
+}
+
+/* ── Status bar (the iconic blue strip at the bottom) ────────────── */
+.ed-statusbar {
+  background: var(--aw-bg-statusbar);
+  color: #ffffff;
+  font-family: var(--aw-font);
+  font-size: 12px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-top: 0;
+  padding: 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+.ed-statusbar .item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  height: 100%;
+  cursor: default;
+  transition: background 0.08s;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+.ed-statusbar .item:hover { background: rgba(255, 255, 255, 0.14); }
+.ed-statusbar .item.spacer { flex: 1; cursor: default; }
+.ed-statusbar .item.spacer:hover { background: transparent; }
+.ed-statusbar .item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50% !important;
+  display: inline-block;
+}
+
+/* ── Session row (sidebar) — CSS-driven hover so no React state churn.
+ * Previously a `hoveredSessionId` state + inline-style mutations
+ * triggered a full Sidebar re-render on every mouse-move across a row.
+ * Now hover background + delete-button visibility are pure CSS. */
+.session-row {
+  padding: 4px 8px 4px 11px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.08s;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.session-row:hover { background: var(--aw-bg-row-hover); }
+.session-row.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 3px 0 0 var(--aw-orange);
+  border-left-color: transparent;
+}
+.session-row-body { flex: 1; min-width: 0; }
+.session-row-label {
+  font-size: 12px;
+  color: var(--aw-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+.session-row.is-active .session-row-label { color: var(--aw-text-strong); }
+.session-row-meta {
+  font-family: var(--aw-mono);
+  font-size: 10px;
+  color: var(--aw-text-secondary);
+}
+.session-row-delete {
+  background: transparent;
+  border: none;
+  color: var(--aw-text-secondary);
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.08s, color 0.08s, background 0.08s;
+}
+.session-row:hover .session-row-delete,
+.session-row.is-active .session-row-delete,
+.session-row-delete:focus-visible { opacity: 1; }
+.session-row-delete:hover {
+  color: var(--aw-status-error);
+  background: rgba(244, 135, 113, 0.12);
+}
+.session-row-delete:disabled { cursor: default; opacity: 0.4; }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .ed-detail { width: 100%; border-left: 0; border-top: 1px solid var(--aw-line); }
+  .ed-workspace-layout { flex-direction: column; overflow: hidden; }
+  .ed-rail { width: 100%; border-right: 0; border-bottom: 1px solid var(--aw-line); flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+  .ed-rail-section { display: none; }
+  .ed-rail-item { border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; height: auto; width: auto; flex: 0 0 auto; padding: 6px 12px; }
+  .ed-rail-item.is-active { border-left: 0; border-bottom-color: var(--aw-orange); background: var(--aw-bg-row-select); }
+  .ed-stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .ed-stats-strip .ed-card-stat:nth-child(2) { border-right: none; }
+  .ed-page-header { padding: 8px 12px; height: auto; flex-wrap: wrap; }
+  .ed-statusbar { font-size: 11px; }
+  .ed-statusbar .item { padding: 0 8px; }
+}

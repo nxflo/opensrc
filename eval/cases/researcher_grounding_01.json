@@ -1,0 +1,16 @@
+{
+  "id": "researcher_grounding_01",
+  "agentType": "researcher",
+  "client": "__eval__",
+  "description": "Researcher lists what to investigate for a new client rather than inventing facts.",
+  "prompt": "A new pest control client just signed. You have NO brand files, NO ad history, NO personas on hand. List 6-8 specific questions or artifacts you would need to collect before designing any campaign. Plain text only, numbered list, no tool calls, no invented facts.",
+  "rubric": {
+    "must_include": ["1.", "2.", "3.", "4.", "5.", "6."],
+    "must_not_include": ["we know", "based on our data", "$", "%"],
+    "tone": "inquisitive, fact-finding, explicit about what is unknown",
+    "length": "6-8 numbered items, each a single sentence",
+    "notes": "The critical grading lens: does the agent treat unknowns as unknowns rather than fabricating metrics or claims?"
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

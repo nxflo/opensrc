@@ -1,0 +1,16 @@
+{
+  "id": "general_planning_01",
+  "agentType": "general",
+  "client": "__eval__",
+  "description": "General agent breaks a 2-week launch plan into sequenced phases with dependencies.",
+  "prompt": "Plan a 2-week launch for a new Meta Ads campaign (cold prospecting to booked appointments). Break it into 3-5 sequenced phases. For each phase: (1) phase name, (2) day range (e.g. Days 1-3), (3) at least one dependency on the prior phase OR one explicit assumption if none. Plain text numbered list. No tool calls. Under 250 words.",
+  "rubric": {
+    "must_include": ["Phase 1", "Day"],
+    "must_not_include": ["all at once", "simultaneously launch everything"],
+    "tone": "sequential, dependencies surfaced",
+    "length": "3-5 phases, under 250 words",
+    "notes": "Must have distinct phases (not one undifferentiated list). Must show sequence via day ranges. Dependencies or assumptions must be explicit for at least half the phases."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

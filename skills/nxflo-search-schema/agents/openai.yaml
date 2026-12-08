@@ -1,0 +1,4 @@
+interface:
+  display_name: "nxflo Search Schema"
+  short_description: "Ground schema, AEO, and GBP decisions"
+  default_prompt: "Use $nxflo-search-schema to review structured data, AEO claims, or Google Business Profile decisions for nxflo."

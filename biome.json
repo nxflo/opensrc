@@ -1,0 +1,65 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "eval/**/*.ts",
+      "scripts/**/*.ts",
+      "test/**/*.ts",
+      "smoke/**/*.ts",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.mjs",
+      "*.cjs",
+      "*.json",
+      "!dist",
+      "!node_modules",
+      "!test-results",
+      "!playwright-report",
+      "!output",
+      "!tmp",
+      "!prototypes",
+      "!briefs"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "style": {
+        "noNestedTernary": "error",
+        "noUselessElse": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "warn",
+          "options": {
+            "maxAllowedComplexity": 80
+          }
+        }
+      },
+      "nursery": {
+        "noExcessiveNestedCallbacks": {
+          "level": "error",
+          "options": {
+            "max": 4
+          }
+        }
+      }
+    }
+  }
+}

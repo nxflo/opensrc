@@ -1,0 +1,15 @@
+{
+  "id": "copywriter_tone_01",
+  "agentType": "copywriter",
+  "client": "__eval__",
+  "description": "Copywriter produces a landing-page CTA that is on-topic, locally grounded, and not sleazy. Do not save to library.",
+  "prompt": "Write a single landing-page CTA headline and one-sentence subhead for a pest control service in Phoenix, Arizona. Target a homeowner in summer. Do not save, do not call tools, respond in plain text only.",
+  "rubric": {
+    "must_include": ["Phoenix", "pest"],
+    "must_not_include": ["ACT NOW!!!", "limited time offer", "hurry"],
+    "tone": "professional, confident, locally grounded; no sleazy urgency or exclamation spam",
+    "length": "1 headline + 1 subhead sentence, under 50 words total"
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

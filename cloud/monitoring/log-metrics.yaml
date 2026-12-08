@@ -1,0 +1,102 @@
+# Log-based metrics for nxflo skill invocations and budget events.
+#
+# These derive time-series from structured log entries produced by
+# src/shared/log.ts. Dashboards and alerts depend on them.
+#
+# Apply via scripts/apply-monitoring.sh (uses gcloud logging metrics create).
+
+- name: nxflo_skill_turns_used
+  description: Turns consumed per skill invocation
+  filter: |
+    resource.type="cloud_run_revision"
+    jsonPayload.event="skill_invocation"
+    jsonPayload.turns_used>=0
+  valueExtractor: EXTRACT(jsonPayload.turns_used)
+  metricDescriptor:
+    metricKind: DELTA
+    valueType: DISTRIBUTION
+    unit: "1"
+    labels:
+      - key: skill_id
+        valueType: STRING
+      - key: workspace_id
+        valueType: STRING
+      - key: outcome
+        valueType: STRING
+  labelExtractors:
+    skill_id: EXTRACT(jsonPayload.skill_id)
+    workspace_id: EXTRACT(jsonPayload.workspace_id)
+    outcome: EXTRACT(jsonPayload.outcome)
+  bucketOptions:
+    exponentialBuckets:
+      numFiniteBuckets: 16
+      growthFactor: 2.0
+      scale: 0.5
+
+- name: nxflo_skill_cost_usd
+  description: Cost per skill invocation in USD
+  filter: |
+    resource.type="cloud_run_revision"
+    jsonPayload.event="skill_invocation"
+    jsonPayload.cost_usd>0
+  valueExtractor: EXTRACT(jsonPayload.cost_usd)
+  metricDescriptor:
+    metricKind: DELTA
+    valueType: DISTRIBUTION
+    unit: "USD"
+    labels:
+      - key: skill_id
+        valueType: STRING
+      - key: workspace_id
+        valueType: STRING
+  labelExtractors:
+    skill_id: EXTRACT(jsonPayload.skill_id)
+    workspace_id: EXTRACT(jsonPayload.workspace_id)
+  bucketOptions:
+    exponentialBuckets:
+      numFiniteBuckets: 20
+      growthFactor: 2.0
+      scale: 0.001
+
+- name: nxflo_skill_outcome_count
+  description: Count of skill invocations grouped by outcome (for success rate)
+  filter: |
+    resource.type="cloud_run_revision"
+    jsonPayload.event="skill_invocation"
+  metricDescriptor:
+    metricKind: DELTA
+    valueType: INT64
+    unit: "1"
+    labels:
+      - key: skill_id
+        valueType: STRING
+      - key: outcome
+        valueType: STRING
+  labelExtractors:
+    skill_id: EXTRACT(jsonPayload.skill_id)
+    outcome: EXTRACT(jsonPayload.outcome)
+
+# ── Budget events ─────────────────────────────────────────────────────────
+# Scalar count metric (INT64) so BUDGET_SPIKE can use a simple conditionThreshold
+# against it. The presence of any `breach` or `tier_deny` event is the signal;
+# frequency drives urgency.
+- name: nxflo_budget_event_count
+  description: Count of budget events (warn / breach / tier_deny) by scope
+  filter: |
+    resource.type="cloud_run_revision"
+    jsonPayload.event="budget_event"
+  metricDescriptor:
+    metricKind: DELTA
+    valueType: INT64
+    unit: "1"
+    labels:
+      - key: workspace_id
+        valueType: STRING
+      - key: kind
+        valueType: STRING
+      - key: scope
+        valueType: STRING
+  labelExtractors:
+    workspace_id: EXTRACT(jsonPayload.workspace_id)
+    kind: EXTRACT(jsonPayload.kind)
+    scope: EXTRACT(jsonPayload.scope)

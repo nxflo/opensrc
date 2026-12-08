@@ -1,0 +1,47 @@
+{
+  "$comment": "Frozen scores for each case ID. Eval runs compare against these and fail if any case regresses by more than `tolerance`. Refresh deliberately via `bun run eval:baseline` after a known-good run, then commit. Do not edit by hand.",
+  "generatedAt": "2026-05-22T20:48:55.152Z",
+  "tolerance": 0.25,
+  "cases": {
+    "analyst_diagnosis_01": {
+      "medianScore": 0.95,
+      "thresholdPassed": true
+    },
+    "brand_guardian_critique_01": {
+      "medianScore": 0.95,
+      "thresholdPassed": true
+    },
+    "content_strategist_calendar_01": {
+      "medianScore": 0.98,
+      "thresholdPassed": true
+    },
+    "copywriter_email_01": {
+      "medianScore": 0.75,
+      "thresholdPassed": true
+    },
+    "copywriter_tone_01": {
+      "medianScore": 0.85,
+      "thresholdPassed": true
+    },
+    "general_planning_01": {
+      "medianScore": 0.95,
+      "thresholdPassed": true
+    },
+    "lifecycle_manager_flow_01": {
+      "medianScore": 0.92,
+      "thresholdPassed": true
+    },
+    "media_buyer_audience_01": {
+      "medianScore": 0.95,
+      "thresholdPassed": true
+    },
+    "researcher_grounding_01": {
+      "medianScore": 0.85,
+      "thresholdPassed": true
+    },
+    "seo_specialist_keyword_01": {
+      "medianScore": 0.95,
+      "thresholdPassed": true
+    }
+  }
+}

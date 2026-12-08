@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          # Pinned: bun 1.3.14 ('latest') has an `export *` re-export resolution
+          # regression that breaks the postgresStorage.ts barrel imports in the
+          # test suite. Pin to a known-good version until upstream fixes it.
+          bun-version: 1.3.11
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build web bundle
+        run: bun run build:web
+
+      - name: Verify bundle (no duplicate Chat export)
+        run: |
+          set -euo pipefail
+          MAIN="dist/web/main.js"
+          if [ ! -f "$MAIN" ]; then
+            echo "❌ $MAIN missing after build"; exit 1
+          fi
+          # Bundle-size budgets are owned by scripts/audit-web-bundle.ts (bun run audit:web:bundle).
+          dup=$(grep -cE 'export \{[^}]*\bChat\b[^}]*\}' "$MAIN" || true)
+          if [ "${dup:-0}" -gt 1 ]; then
+            echo "❌ $MAIN has $dup export blocks containing Chat — duplicate export bug"
+            grep -nE 'export \{[^}]*\bChat\b[^}]*\}' "$MAIN" | head -3
+            exit 1
+          fi
+          echo "✅ bundle ok: dup_chat_exports=$dup"
+
+      - name: Security scan (scripts/security-scan.sh)
+        run: bash scripts/security-scan.sh
+
+      - name: Tests
+        run: bun run test:run
+
+      - name: Security Smoke (local daemon)
+        env:
+          NXFLO_API_DISABLED: "1"
+          NXFLO_ENABLE_PUBLIC_GOOGLE_LOGIN: "0"
+          PORT: "3101"
+          NXFLO_SMOKE_BASE_URL: "http://127.0.0.1:3101"
+          # Google login disabled in CI → /api/auth/google returns 404, not 302
+          NXFLO_SMOKE_EXPECT_GOOGLE_AUTH_CODES: "404"
+        run: |
+          set -euo pipefail
+
+          bun run src/apps/daemon/run.ts > /tmp/nxflo-daemon.log 2>&1 &
+          DAEMON_PID=$!
+          trap 'kill $DAEMON_PID 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 60); do
+            status="$(curl -sS -o /dev/null -w '%{http_code}' "${NXFLO_SMOKE_BASE_URL}/api/auth/google" || true)"
+            if [ "${status}" = "404" ]; then
+              break
+            fi
+            sleep 1
+            if [ "$i" -eq 60 ]; then
+              echo "Daemon failed to start in time."
+              tail -n 200 /tmp/nxflo-daemon.log || true
+              exit 1
+            fi
+          done
+
+          bun run security:smoke

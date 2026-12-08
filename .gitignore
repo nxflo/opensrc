@@ -1,0 +1,45 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.mcp.json
+SECRETS.md
+.nxflo-test/
+.next/
+test-results/
+playwright-report/
+
+# Runtime scratch + cache
+.playwright-cli/
+.firecrawl/
+bunx-*/
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+backups/
+eval/reports/
+.nxflo-evals/
+
+# Local nxflo vault (Obsidian; read by scripts/rag-ingest.ts, never committed)
+/nxflo/
+
+# Drop-zone for ad-hoc files (screenshots, notes, exports) — never committed
+scratch/
+
+# Local tooling artifacts
+.playwright-mcp/
+.claude/launch.json
+
+# Loose images/screenshots dropped at repo root (design refs, screenshots —
+# NOT app assets; real app images live under src/apps/web/). Root-anchored so
+# src/** images stay tracked.
+/*.jpeg
+/*.jpg
+/*.png
+
+# no trailing slash: also matches the worktree node_modules SYMLINK, which "node_modules/" does not
+node_modules
+
+# local-only machine-specific editor config
+.vscode/mcp.json
+docs/*.code-workspace

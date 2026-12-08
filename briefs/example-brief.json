@@ -1,0 +1,46 @@
+{
+  "brief_id": "acme-plumbing-water-heaters",
+  "client": "acme-plumbing",
+  "customer_id": "123-456-7890",
+  "campaigns": [
+    {
+      "name": "Search | Water Heaters",
+      "status": "PAUSED",
+      "budget": { "name": "Water Heaters Daily", "amount_usd": 40 },
+      "bidding_strategy": { "type": "MAXIMIZE_CONVERSIONS" },
+      "final_url": "https://acme-plumbing.example/water-heaters",
+      "geo_target_ids": ["2840"],
+      "campaign_negatives": [
+        { "text": "diy", "match_type": "BROAD" },
+        { "text": "jobs", "match_type": "BROAD" },
+        { "text": "parts", "match_type": "PHRASE" }
+      ],
+      "ad_groups": [
+        {
+          "name": "Water Heater Replacement",
+          "keywords": [
+            { "text": "water heater replacement", "match_type": "PHRASE" },
+            { "text": "water heater installation", "match_type": "PHRASE" },
+            { "text": "replace water heater", "match_type": "EXACT" }
+          ],
+          "ads": [
+            {
+              "headlines": [
+                { "text": "Water Heater Replacement", "pinned": 1 },
+                { "text": "Tank and Tankless Installs" },
+                { "text": "Written Quote Before We Start" },
+                { "text": "Book a Visit Online" }
+              ],
+              "descriptions": [
+                { "text": "No hot water or a leaking tank? Tell us what you have and we will quote a replacement." },
+                { "text": "Tank and tankless water heaters installed. You get the price in writing first." }
+              ],
+              "path1": "water-heaters",
+              "path2": "replace"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

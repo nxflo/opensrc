@@ -1,0 +1,117 @@
+name: Agent evals
+
+# Runs the eval harness on every PR that touches prompts, agent runner,
+# tools, skills, or eval cases. Compares current scores against the
+# checked-in eval/baseline.json and FAILS the run if any case regresses
+# by more than the baseline tolerance. Posts the report as a PR comment.
+#
+# Cost: ~$0.70 per run via OpenRouter (10 cases × agent + judge).
+# Path-filtered so unrelated PRs don't burn budget.
+#
+# Needs the repository secret OPENROUTER_API_KEY. Without it (forks, PRs
+# from forks) the evals job is skipped.
+
+on:
+  pull_request:
+    paths:
+      - 'src/core/agents/**'
+      - 'src/core/skills/**'
+      - 'src/core/tools/**'
+      - 'src/core/llm/**'
+      - 'src/apps/daemon/agentRunner.ts'
+      - 'src/shared/config/constants.ts'
+      - 'eval/**'
+      - 'scripts/eval.sh'
+      - '.github/workflows/eval.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key-check:
+    runs-on: ubuntu-latest
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - name: Check for OPENROUTER_API_KEY
+        id: check
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -n "${OPENROUTER_API_KEY}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::OPENROUTER_API_KEY secret is not set; skipping the evals job."
+          fi
+
+  evals:
+    needs: key-check
+    if: needs.key-check.outputs.present == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Run eval suite
+        id: eval
+        env:
+          USE_OPENROUTER: '1'
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set +e
+          set -o pipefail
+          bun run eval | tee eval-output.log
+          echo "EVAL_EXIT=$?" >> "$GITHUB_OUTPUT"
+          # Capture the report path for the comment step
+          REPORT=$(grep -oE 'eval/reports/[^ ]+\.md' eval-output.log | tail -1)
+          echo "REPORT_PATH=$REPORT" >> "$GITHUB_OUTPUT"
+
+      - name: Post report comment
+        if: github.event_name == 'pull_request' && steps.eval.outputs.REPORT_PATH != ''
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs')
+            const reportPath = '${{ steps.eval.outputs.REPORT_PATH }}'
+            const body = fs.readFileSync(reportPath, 'utf-8')
+            // GitHub PR comments cap at 65536 chars — truncate noisy detail
+            // sections if needed; the summary tables stay at the top.
+            const MAX = 60000
+            const trimmed = body.length > MAX
+              ? body.slice(0, MAX) + '\n\n_…report truncated. Full report in workflow artifact._'
+              : body
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '<!-- nxflo-eval -->\n' + trimmed,
+            })
+
+      - name: Upload report artifact
+        if: always() && steps.eval.outputs.REPORT_PATH != ''
+        uses: actions/upload-artifact@v5
+        with:
+          name: eval-report
+          path: ${{ steps.eval.outputs.REPORT_PATH }}
+          retention-days: 14
+
+      - name: Fail run if regressions detected
+        if: steps.eval.outputs.EVAL_EXIT != '0'
+        run: |
+          echo "❌ eval suite reported regressions vs baseline"
+          exit 1

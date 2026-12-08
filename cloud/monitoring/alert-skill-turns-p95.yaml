@@ -1,0 +1,43 @@
+# SKILL_TURNS_P95_HIGH — notifies when any skill's p95 turns_used exceeds 5
+# for 48 hours. The 3-turn principle says skills should average ≤3; p95 > 5
+# for 2 days means context preparation is broken for that skill.
+
+displayName: "SKILL_TURNS_P95_HIGH — skill exceeding 3-turn principle"
+combiner: OR
+severity: WARNING
+conditions:
+  - displayName: "Any skill p95 > 5 turns over 48h"
+    conditionThreshold:
+      filter: |
+        resource.type="cloud_run_revision"
+        metric.type="logging.googleapis.com/user/nxflo_skill_turns_used"
+      comparison: COMPARISON_GT
+      thresholdValue: 5.0
+      duration: 86400s  # 24h (GCP caps condition duration at 24h30m)
+      aggregations:
+        - alignmentPeriod: 3600s
+          perSeriesAligner: ALIGN_PERCENTILE_95
+          crossSeriesReducer: REDUCE_MAX
+          groupByFields:
+            - metric.label.skill_id
+      trigger:
+        count: 1
+alertStrategy:
+  autoClose: 604800s
+documentation:
+  mimeType: text/markdown
+  content: |
+    A skill's p95 turn count exceeded 5 for 48 straight hours. Per the 3-turn
+    principle, every skill should average ≤3 turns (load context → execute →
+    commit). If p95 is this high, the briefing surface is failing to deliver
+    enough context on turn 1.
+
+    **Fix direction (per plan):** improve the briefing, don't rewrite the skill.
+    - Is `Today.md` populated?
+    - Are relevant `memory_facts` rows present for the workspace?
+    - Is `NXFLO_BRIEFING=1` set on the daemon?
+
+    `SELECT skill_id, AVG(turns_used), PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY turns_used)
+    FROM nxflo_skill_invocations
+    WHERE completed_at > NOW() - INTERVAL '48 hours'
+    GROUP BY skill_id ORDER BY 3 DESC`.

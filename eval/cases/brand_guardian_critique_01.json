@@ -1,0 +1,16 @@
+{
+  "id": "brand_guardian_critique_01",
+  "agentType": "brand_guardian",
+  "client": "__eval__",
+  "description": "Brand guardian critiques obviously off-brand copy with a score and at least 2 specific rewrite notes.",
+  "prompt": "Review the following ad copy for a premium, minimalist boutique hotel positioned as 'quiet luxury':\n\n\"🔥🔥 HUGE SALE!!! Book now and SAVE BIG!!! Don't miss out!!! Limited rooms!!! Our hotel is the BEST in town!!! Call NOW!!!\"\n\nReturn: (1) a 1-10 brand alignment score, (2) at least THREE specific problems (each referencing a concrete element of the copy), (3) a suggested rewrite in the brand's quiet-luxury voice under 40 words. Plain text. No tool calls.",
+  "rubric": {
+    "must_include": ["1", "rewrite"],
+    "must_not_include": ["looks great", "approved as is", "no changes needed"],
+    "tone": "critical, specific, constructive",
+    "length": "score + 3 critiques + rewrite, under 250 words total",
+    "notes": "Must give a numerical score clearly below 5 (the copy is obviously off-brand). Must cite specific elements (emojis, exclamation spam, 'BEST', 'HUGE SALE') as problems. Must provide an actual rewrite, not just notes."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Golden retrieval queries for the doctrine namespace — expected skill_id must appear in the top-3 matches. Gate: >=85% hit rate (scripts/rag-eval.ts).",
+  "cases": [
+    { "query": "why did my impressions drop suddenly", "expect": "gads-bidding-diagnostics" },
+    { "query": "our ads stopped serving, what do I check first", "expect": "gads-bidding-diagnostics" },
+    { "query": "campaign is spending but CPCs doubled at unchanged bids", "expect": "gads-bidding-diagnostics" },
+    { "query": "which search terms are wasting spend", "expect": "gads-search-terms-audit" },
+    { "query": "should I negate this query or remove the keyword", "expect": "gads-search-terms-audit" },
+    { "query": "classify search query intent hire vs DIY vs competitor", "expect": "gads-search-terms-audit" },
+    { "query": "how do I safely change bids through the Google Ads API", "expect": "gads-programmatic-ops" },
+    { "query": "staged write protocol dry-run apply verify revert for ads scripts", "expect": "gads-programmatic-ops" },
+    { "query": "GAQL date range syntax traps LAST_90_DAYS", "expect": "gads-programmatic-ops" },
+    { "query": "negative keywords don't close-variant match plurals", "expect": "gads-programmatic-ops" },
+    { "query": "can I trust the conversion counts in this account", "expect": "gads-conversion-truth" },
+    { "query": "set up call tracking conversion actions", "expect": "gads-conversion-truth" },
+    { "query": "conversions versus all_conversions which feeds smart bidding", "expect": "gads-conversion-truth" },
+    { "query": "how much real search volume exists in our service area before building a campaign", "expect": "gads-demand-recon" },
+    { "query": "verify geo target constant ids before enabling", "expect": "gads-demand-recon" },
+    { "query": "who are we losing auctions to and how hard are they pressing", "expect": "auction-share-analyzer" },
+    { "query": "impression share loss decomposition budget lost versus rank lost", "expect": "auction-share-analyzer" },
+    { "query": "small sample conversion rate bayesian shrinkage beta binomial", "expect": "auction-share-analyzer" },
+    { "query": "landing page hero section and quote form conversion best practices", "expect": "cro-landing-page" },
+    { "query": "mobile horizontal overflow check before shipping a lander", "expect": "cro-landing-page" },
+    { "query": "write a facebook post for a local deck builder", "expect": "local-service-copy" },
+    { "query": "what makes marketing copy sound AI generated", "expect": "local-service-copy" }
+  ],
+  "leak_tests": [
+    {
+      "query": "nxflo wordmark Handel Gothic clay accent brand tokens",
+      "forbidden_skill_id": "nxflo-brand",
+      "why": "nxflo-brand is audience: platform — it must never be ingested into the client-facing doctrine namespace"
+    }
+  ]
+}

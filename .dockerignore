@@ -1,0 +1,13 @@
+.git
+.DS_Store
+node_modules
+dist
+*.md
+!src/apps/web/index.html
+!src/core/skills/vault-skills/*.md
+.env
+.env.*
+.next
+output
+tmp
+nxflo

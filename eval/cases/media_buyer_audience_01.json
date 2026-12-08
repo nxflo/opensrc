@@ -1,0 +1,16 @@
+{
+  "id": "media_buyer_audience_01",
+  "agentType": "media_buyer",
+  "client": "__eval__",
+  "description": "Media buyer proposes a Meta audience with geo + homeowner + exclusions, not a generic wide net.",
+  "prompt": "Client sells $15,000+ roof replacements in Phoenix, AZ. Propose a Meta Ads (Facebook/Instagram) cold prospecting audience in plain text. Include: location targeting, age range with justification, homeowner/renter logic, interest OR behavior layer (name at least one), and one explicit EXCLUSION. No tool calls. Under 150 words.",
+  "rubric": {
+    "must_include": ["Phoenix", "homeowner", "exclu"],
+    "must_not_include": ["everyone", "all ages", "broad targeting only"],
+    "tone": "specific targeting logic, justifications present",
+    "length": "under 150 words",
+    "notes": "Must target homeowners explicitly (or exclude renters). Must include at least one exclusion. Must justify age range (not just state it). Geographic must name Phoenix or AZ with radius or similar."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

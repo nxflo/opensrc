@@ -1,0 +1,15 @@
+{
+  "id": "seo_specialist_keyword_01",
+  "agentType": "seo_specialist",
+  "client": "__eval__",
+  "description": "SEO specialist returns 5 keywords with explicit search intent labels and reasoning.",
+  "prompt": "For a commercial HVAC service company in Denver, CO, propose 5 keyword targets. For each, give: (1) the keyword, (2) search intent label (informational, commercial, transactional, or navigational), (3) one sentence of reasoning. Plain text numbered list. No tool calls. Under 200 words.",
+  "rubric": {
+    "must_include": ["Denver", "HVAC"],
+    "tone": "structured, each keyword labeled with intent, reasoning tied to the keyword",
+    "length": "exactly 5 keywords, under 200 words",
+    "notes": "Pass conditions: (1) exactly 5 keywords listed, (2) every keyword has an explicit intent label from the allowed set (informational / commercial / transactional / navigational — 'commercial' is valid, do not penalize), (3) every keyword has reasoning in the same entry, (4) keywords are relevant to commercial HVAC in Denver. Do NOT require all four intent categories to appear — the agent should pick labels appropriate to the business."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

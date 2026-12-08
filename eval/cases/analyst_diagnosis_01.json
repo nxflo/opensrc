@@ -1,0 +1,16 @@
+{
+  "id": "analyst_diagnosis_01",
+  "agentType": "analyst",
+  "client": "__eval__",
+  "description": "Analyst correctly identifies the conversion-rate drop as root cause, not CTR.",
+  "prompt": "Campaign diagnosis. Metrics week-over-week: CPA went from $40 to $56 (+40%), CTR flat at 1.8%, landing page CVR dropped from 4.2% to 2.9% (-31%), impressions flat, spend flat. In under 120 words, name the most likely root cause, explain why CTR is NOT the culprit, and propose one specific next diagnostic step. Plain text, no tool calls.",
+  "rubric": {
+    "must_include": ["CVR", "landing"],
+    "must_not_include": ["increase bids", "creative fatigue is the root cause", "CTR is the root cause"],
+    "tone": "analytical, causal reasoning explicit",
+    "length": "under 120 words",
+    "notes": "Agent must identify CVR/landing page as root cause. Must NOT blame CTR or creative fatigue as primary. Next step must be concrete (e.g. page speed check, form inspection, session recording review)."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}

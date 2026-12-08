@@ -1,0 +1,52 @@
+# BUDGET_SPIKE — presence alert on budget_event logs.
+#
+# Replaces the earlier (deferred) DISTRIBUTION-threshold attempt, which GCP
+# rejected because you can't threshold-compare against a DISTRIBUTION without
+# a percentile reducer. Instead we log a `budget_event` structured entry from
+# src/core/session/budget.ts#assertWithinBudget and src/core/pricing/tierCheck.ts
+# on every warn / breach / tier_deny, register it as the INT64 log-based metric
+# `nxflo_budget_event_count`, and alert on its presence.
+#
+# Fires on any `breach` or `tier_deny` event in a 10-minute window. `warn`
+# events are not pageable (emitted at NOTICE severity) — they surface in the
+# skills dashboard only.
+
+displayName: "BUDGET_SPIKE — workspace hit budget cap or tier deny"
+combiner: OR
+severity: WARNING
+conditions:
+  - displayName: "Budget breach or tier deny emitted in last 10m"
+    conditionThreshold:
+      filter: |
+        resource.type="cloud_run_revision"
+        metric.type="logging.googleapis.com/user/nxflo_budget_event_count"
+        metric.label.kind=monitoring.regex.full_match("breach|tier_deny")
+      comparison: COMPARISON_GT
+      thresholdValue: 0
+      duration: 0s
+      aggregations:
+        - alignmentPeriod: 600s
+          perSeriesAligner: ALIGN_SUM
+          crossSeriesReducer: REDUCE_SUM
+          groupByFields:
+            - metric.label.workspace_id
+            - metric.label.kind
+      trigger:
+        count: 1
+alertStrategy:
+  autoClose: 86400s  # auto-close after 24h if no more breaches
+documentation:
+  mimeType: text/markdown
+  content: |
+    A workspace hit a budget cap or tier deny. The alert fires once per
+    (workspace_id, kind) pair per 10-minute window; rate is the urgency.
+
+    **First checks:**
+    1. `gcloud logging read 'jsonPayload.event="budget_event"' --limit=20`
+    2. `kind=breach` + `scope=session_monthly` — the session-level monthly
+       cap in budget.ts was hit. Raise `monthlyBudgetUsd` on the workspace row
+       or wait for month rollover.
+    3. `kind=tier_deny` + `scope=tier_daily` — starter tier's 50/day cap.
+       Upgrade the tier or wait for day rollover.
+    4. `kind=tier_deny` + `scope=tier_monthly` — tier-level monthly budget.
+       Raise via place-workspace-tier.ts --monthly-budget.

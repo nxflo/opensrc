@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">NxFlo mark</title>
+  <desc id="desc">A metallic flow-network mark with three top nodes, a center hub, and a hexagonal base.</desc>
+  <defs>
+    <linearGradient id="metal" x1="54" y1="24" x2="198" y2="222" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f5f5"/>
+      <stop offset=".2" stop-color="#6f7372"/>
+      <stop offset=".42" stop-color="#dadada"/>
+      <stop offset=".67" stop-color="#4a4e4d"/>
+      <stop offset="1" stop-color="#b8bbbb"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="66" y1="18" x2="190" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8c908f"/>
+      <stop offset=".52" stop-color="#222424"/>
+      <stop offset="1" stop-color="#d8dada"/>
+    </linearGradient>
+    <linearGradient id="hex" x1="102" y1="178" x2="154" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2f3f3"/>
+      <stop offset=".35" stop-color="#858988"/>
+      <stop offset=".72" stop-color="#1f2121"/>
+      <stop offset="1" stop-color="#c8cbca"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)">
+    <g stroke="#161818" stroke-width="15">
+      <path d="M75 75v28l39 35v39"/>
+      <path d="M128 75v39"/>
+      <path d="M181 75v28l-39 35v39"/>
+      <path d="M62 94l48 42a24 24 0 0 1 8 18v23"/>
+      <path d="M194 94l-48 42a24 24 0 0 0-8 18v23"/>
+    </g>
+    <g stroke="url(#metal)" stroke-width="9">
+      <path d="M75 75v28l39 35v39"/>
+      <path d="M128 75v39"/>
+      <path d="M181 75v28l-39 35v39"/>
+      <path d="M62 94l48 42a24 24 0 0 1 8 18v23"/>
+      <path d="M194 94l-48 42a24 24 0 0 0-8 18v23"/>
+    </g>
+    <g stroke="#f5f6f6" stroke-opacity=".7" stroke-width="2.5">
+      <path d="M75 75v28l39 35v39"/>
+      <path d="M128 75v39"/>
+      <path d="M181 75v28l-39 35v39"/>
+      <path d="M62 94l48 42a24 24 0 0 1 8 18v23"/>
+      <path d="M194 94l-48 42a24 24 0 0 0-8 18v23"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)">
+    <g stroke="url(#edge)" stroke-width="5">
+      <circle cx="75" cy="54" r="20"/>
+      <circle cx="128" cy="54" r="20"/>
+      <circle cx="181" cy="54" r="20"/>
+      <circle cx="128" cy="132" r="18"/>
+    </g>
+    <g stroke="url(#metal)" stroke-width="3">
+      <circle cx="75" cy="54" r="14"/>
+      <circle cx="75" cy="54" r="8"/>
+      <circle cx="75" cy="54" r="3"/>
+      <circle cx="128" cy="54" r="14"/>
+      <circle cx="128" cy="54" r="8"/>
+      <circle cx="128" cy="54" r="3"/>
+      <circle cx="181" cy="54" r="14"/>
+      <circle cx="181" cy="54" r="8"/>
+      <circle cx="181" cy="54" r="3"/>
+      <circle cx="128" cy="132" r="10"/>
+      <path d="M128 122v5m-8 5h5m11 0h-5m-3 8v-5"/>
+    </g>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path fill="#111313" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round" d="m128 186 18 10v21l-18 11-18-11v-21z"/>
+    <path fill="url(#hex)" d="m128 186 18 10-18 11-18-11z"/>
+    <path fill="#2e3131" d="m110 196 18 11v21l-18-11z"/>
+    <path fill="#111313" d="m146 196-18 11v21l18-11z"/>
+    <path fill="none" stroke="#e8eaea" stroke-opacity=".65" stroke-width="2" stroke-linejoin="round" d="m128 186 18 10v21l-18 11-18-11v-21z"/>
+  </g>
+</svg>

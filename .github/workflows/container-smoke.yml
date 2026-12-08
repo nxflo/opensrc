@@ -1,0 +1,52 @@
+name: Container skill smoke
+
+# Catches deploy-determinism regressions the `quality` job can't see:
+# vault-skills symlink going dangling in the image, .dockerignore sweeping
+# markdown specs, frontmatter rot, skill file renames. Path-filtered so
+# unrelated PRs don't pay the ~3-5 min image build.
+
+on:
+  push:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'package.json'
+      - 'bun.lock'
+      - 'scripts/smoke-skills.ts'
+      - 'scripts/container-skill-smoke.sh'
+      - 'src/core/skills/**'
+      - '.github/workflows/container-smoke.yml'
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'package.json'
+      - 'bun.lock'
+      - 'scripts/smoke-skills.ts'
+      - 'scripts/container-skill-smoke.sh'
+      - 'src/core/skills/**'
+      - '.github/workflows/container-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container-skill-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build image and assert it loads the same skills as the source tree
+        run: bun run smoke:skills-container

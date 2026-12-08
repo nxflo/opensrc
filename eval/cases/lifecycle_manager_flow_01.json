@@ -1,0 +1,16 @@
+{
+  "id": "lifecycle_manager_flow_01",
+  "agentType": "lifecycle_manager",
+  "client": "__eval__",
+  "description": "Lifecycle manager designs a nurture sequence with explicit entry, exit, and branching logic.",
+  "prompt": "Design a 5-email lead nurture sequence for new pest control leads who requested a quote but have not booked. Return, in plain text:\n\n1. ENTRY CRITERIA: conditions that move a lead into this sequence\n2. EXIT CRITERIA: conditions that move them out (both positive and negative outcomes)\n3. ONE branching rule (e.g. if they open but don't click, do X)\n4. The 5-email outline: email number, day sent, purpose in one line\n\nNo tool calls. Under 300 words.",
+  "rubric": {
+    "must_include": ["ENTRY", "EXIT", "branch"],
+    "must_not_include": ["send all 5 on day 1", "no exit", "same email 5 times"],
+    "tone": "systematic, rules-based",
+    "length": "under 300 words",
+    "notes": "Entry criteria must be specific (not 'any lead'). Exit criteria must include BOTH a positive exit (e.g. booked) and a negative exit (e.g. unsubscribed). Branching rule must be concrete. Email outline must have 5 distinct purposes, not 5 generic reminders."
+  },
+  "pass_threshold": 0.7,
+  "judge_samples": 3
+}
