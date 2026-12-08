@@ -6,29 +6,24 @@ cd "${ROOT_DIR}"
 
 FAILED=0
 
+# Searches every file git tracks and every new file not yet added, text files
+# only; ignored files (node_modules, dist, a local .env) are left out. git is
+# the only tool this needs, and any result other than "found" or "not found"
+# fails the scan, so a search that could not run is never read as a pass.
 scan_pattern() {
   local label="$1"
   local pattern="$2"
   shift 2
   local output
-  if output="$(rg -n --hidden \
-    --glob '!.git/*' \
-    --glob '!node_modules/*' \
-    --glob '!dist/*' \
-    --glob '!.nxflo-test/*' \
-    --glob '!*.png' \
-    --glob '!*.jpg' \
-    --glob '!*.jpeg' \
-    --glob '!*.ico' \
-    --glob '!*.pdf' \
-    --glob '!*.woff2' \
-    --glob '!*.lockb' \
-    "${pattern}" "$@" 2>/dev/null)"; then
-    if [[ -n "${output}" ]]; then
-      echo "[fail] ${label}"
-      echo "${output}"
-      FAILED=1
-    fi
+  local status=0
+  output="$(git grep -n -I --untracked -E -e "${pattern}" -- "$@")" || status=$?
+  if [[ "${status}" -eq 0 ]]; then
+    echo "[fail] ${label}"
+    echo "${output}"
+    FAILED=1
+  elif [[ "${status}" -ne 1 ]]; then
+    echo "[error] ${label}: the search did not run (git grep exit ${status})." >&2
+    FAILED=1
   fi
 }
 
