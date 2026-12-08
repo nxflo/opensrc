@@ -26,7 +26,7 @@ No environment variable is needed to start the daemon. Signing in to the web app
 
 ## Checks
 
-Run these before you push. CI runs the same ones.
+Run these before you commit. CI runs the typecheck, the web build, the security scan and the tests; `bun run lint` looks only at files you have changed and not yet committed, and CI does not run it.
 
 ```bash
 bun run typecheck
@@ -79,7 +79,8 @@ The type sets the next version: `feat` is a minor release, a `!` after the scope
 2. If it changes anything outside nxflo, give it a risk level in `TOOL_RISK_OVERRIDES` in `src/core/workflows/policy.ts`: `external_write` for a change someone could see, `destructive` for one that cannot be undone.
 3. If a signed-in user can reach it through chat and it writes, map it to a permission in `TOOL_PERMISSION_MAP` in `src/core/auth/rbac.ts`.
 4. Add it to the tool list of each agent that should have it, in `src/core/agents/builtin/`.
-5. Decide whether the MCP server should publish it. Orchestration and internal tools are listed in `src/apps/mcp/skipTools.ts`.
+5. If it changes anything outside nxflo, add it to `APPROVAL_REQUIRED_TOOLS` in `src/apps/daemon/toolApprovals.ts`. Without that entry the web app's approval steps do not apply to it.
+6. Decide whether the MCP server should publish it. Orchestration and internal tools are listed in `src/apps/mcp/skipTools.ts`.
 
 ### A new integration
 

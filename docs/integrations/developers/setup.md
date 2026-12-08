@@ -20,7 +20,7 @@ bun run dev:daemon           # HTTP + WebSocket on PORT (default 3001), Unix soc
 Set `NXFLO_OAUTH_STATE_SECRET` in `.env.local` before you sign up (`openssl rand -hex 32` makes a value): sign-up and sign-in fail without it. Then open `http://localhost:3001/login`. Use `localhost`, not `127.0.0.1`: browser requests must come from the `PUBLIC_URL` origin, which defaults to `http://localhost:<PORT>`. To get a login, create a workspace with one of:
 
 - `POST /api/auth/signup` with `{ "email", "password" (12+ characters), "displayName" }`.
-- The admin path: `POST /api/admin/setup` with `{ "adminToken" }` (allowed from localhost without a bootstrap token when `NODE_ENV` is not `production`), then `POST /api/admin/workspaces` with `Authorization: Bearer <adminToken>` and `{ "displayName", "clientName", "email", "password" }`.
+- The admin path: `POST /api/admin/setup` with `{ "adminToken" }` (when `NODE_ENV` is not `production` and no `NXFLO_ADMIN_BOOTSTRAP_TOKEN` is set, it is accepted from any request whose `Host` header names localhost, so set one of the two on a machine others can reach), then `POST /api/admin/workspaces` with `Authorization: Bearer <adminToken>` and `{ "displayName", "clientName", "email", "password" }`.
 
 Other entry points:
 

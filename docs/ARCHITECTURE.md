@@ -169,7 +169,7 @@ The message protocol is in [src/apps/daemon/protocol.ts](../src/apps/daemon/prot
 - `ToolRegistry` with `register()`, `dispatch()` and `getAnthropicTools()`. `registerTools()` in `src/core/tools/index.ts` registers 144 tools.
 - `executeToolBatch()` runs concurrency-safe tools in parallel (up to 10) and the rest serially.
 - `defineTool()` generates the Anthropic tool schema from the Zod schema.
-- In chat, the tools in `APPROVAL_REQUIRED_TOOLS` (`src/apps/daemon/toolApprovals.ts`) — external writes such as Gmail send, GTM publish, Meta campaign writes and CAPI sends, plus `agent` and `skill` dispatches — wait for a human approval, which expires after 10 minutes. Role checks map some tools to workspace permissions (`TOOL_PERMISSION_MAP` in `src/core/auth/rbac.ts`). MCP calls bypass both (see [integrations/mcp/setup.md](integrations/mcp/setup.md)).
+- In web chat, the orchestrator's own call to a tool in `APPROVAL_REQUIRED_TOOLS` (`src/apps/daemon/toolApprovals.ts`: external writes such as Gmail send, GTM publish, Meta campaign writes and CAPI sends) is refused. An `agent` dispatch, or a `skill` dispatch other than a prompt-only skill, goes ahead only by using up a write approval that the server recorded from the second model's verdict (`src/apps/daemon/oracleApprovals.ts`: one use, 60 seconds). A slash command that runs one of those tools directly waits for a human approval, which expires after 10 minutes. Role checks map some tools to workspace permissions (`TOOL_PERMISSION_MAP` in `src/core/auth/rbac.ts`). Terminal chat and MCP calls go through neither the approvals nor the role checks (see [integrations/mcp/setup.md](integrations/mcp/setup.md)).
 - Example creative tool: `narrate` ([src/core/tools/narrate.ts](../src/core/tools/narrate.ts)) generates MP3 voiceovers through ElevenLabs with voice presets (`nova`, `rachel`, `adam`, `bella`, `antoni`, `josh`) or a raw `voice_id`.
 
 **Skills** ([src/core/skills/](../src/core/skills/)):
@@ -227,7 +227,7 @@ Login and account creation:
 
 **RBAC** ([src/core/auth/rbac.ts](../src/core/auth/rbac.ts)) — roles `owner`, `admin`, `operator`, `analyst`, `billing-only`; permissions `workflow_edit`, `workflow_run`, `integration_connect`, `billing_access`, `invite_issue`, `seat_manage`, `admin_impersonation`, `data_export`, `data_write`. Superuser powers apply only to owner and admin seats.
 
-**Rate limits** — 200 REST requests per minute per IP (`LIMITS.restRateMaxReqs`), 30 WebSocket messages per minute per connection and 60 per workspace (`websocketLifecycle.ts`), 5 login attempts per minute, 5 signups per minute per IP. Other protections: HSTS and CSP headers on every response (`withHeaders()`), probe-path blocking, constant-time token comparison.
+**Rate limits** — 200 REST requests per minute per IP (`LIMITS.restRateMaxReqs`), 30 WebSocket messages per minute per connection and 60 per workspace (`websocketLifecycle.ts`), 5 login attempts per minute, 5 signups per minute per IP. Other protections: CSP and the other security headers on every response (`withHeaders()`), HSTS when `NODE_ENV=production`, probe-path blocking, constant-time token comparison.
 
 **Budgets** — a workspace can carry `monthlyBudgetUsd`. Before each model call the runner refuses to start when the client's month-to-date spend reaches the cap (`assertWithinBudget()` in `src/core/session/budget.ts`). Public widget spend is tracked separately.
 

@@ -36,6 +36,11 @@ them. If you self-host:
 
 - Set every secret through environment variables or a secret manager. Never
   commit a `.env` file.
+- Set `NODE_ENV=production` on any instance that another machine can reach.
+  It marks session cookies `Secure`, sends the HSTS header, requires TLS to a
+  remote Postgres, and locks first-run admin setup: outside production, and
+  with no `NXFLO_ADMIN_BOOTSTRAP_TOKEN` set, `POST /api/admin/setup` accepts
+  any request whose `Host` header names localhost.
 - Set `NXFLO_OAUTH_STATE_SECRET` to a long random value. It signs sign-in
   sessions. The fallback used when `NODE_ENV=development` and `PUBLIC_URL`
   is unset is in the source, so never run a reachable instance that way.

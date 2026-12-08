@@ -25,7 +25,7 @@ nxflo is the platform behind [nxflo.io](https://nxflo.io). This repository holds
 
 | Platform | Reads | Writes |
 | --- | --- | --- |
-| Google Ads | Accounts, campaigns, keywords, search terms, impression share, bidding status, budget pacing, conversion actions, change history, and any `SELECT` in GAQL | Agents do not write. Search campaigns are built from a JSON brief you apply yourself: they are created paused and stay paused unless the brief sets a campaign to `ENABLED`. |
+| Google Ads | Accounts, campaigns, keywords, search terms, impression share, bidding status, budget pacing, conversion actions, change history, and any `SELECT` in GAQL | Agents do not write. Search campaigns are built from a JSON brief you apply yourself: everything is created paused, and a brief that sets a campaign to `ENABLED` switches on the campaign only, not its ad groups or ads. |
 | Meta Ads | Accounts, campaigns, ad sets, audiences, insights | Create, update and pause campaigns, each behind an approval |
 | Meta Conversions API, GA4 Measurement Protocol | Status and test events | Server-side conversion events |
 | Google Tag Manager | Tags, triggers, variables | Create tags, triggers and variables; delete tags; publish |
@@ -77,7 +77,7 @@ bun run dev chat acme "Draft three search ad headlines for a plumber in Springfi
 
 ### Postgres
 
-nxflo starts without a database and keeps its data as files under `~/.nxflo` (set `NXFLO_HOME` to move it). Without Postgres there is no CRM, and workflows are kept in memory only. To add it, point nxflo at a Postgres database that has the `pgvector` extension available:
+nxflo starts without a database and keeps its data as files under `~/.nxflo` (set `NXFLO_HOME` to move it). Without Postgres there is no CRM, content library or content calendar, events from the tracking pixel are not stored, and workflows are kept in memory only. To add it, point nxflo at a Postgres database that has the `pgvector` extension available:
 
 ```bash
 export NXFLO_PG_DSN=postgres://user:password@localhost:5432/nxflo
@@ -103,13 +103,13 @@ A call over MCP runs as soon as the client sends it. The web app's approval step
 In the web app:
 
 - The orchestrator cannot call a tool that changes something outside nxflo (send an email, change a campaign, publish a container). A call like that is refused.
-- A specialist carries out the write. It gets its write tools only after a second model, which has no tools of its own, agrees that your last message approves the proposed action. The server records that approval for one specialist, for one use, for 60 seconds.
+- A specialist carries out the write. It gets its write tools only after a second model, which has no tools of its own, agrees that you approved the proposed action. That model is shown the orchestrator's account of the conversation, not your messages themselves. The server records its approval for one use within 60 seconds, and for one kind of specialist when the orchestrator names it.
 - A slash command that runs one tool directly waits for an approval card tied to that exact tool and input.
 
 On every path:
 
 - Scheduled workflows are read-only unless external writes are switched on and the workflow names the connectors it may write to. `destructive` tools never run from a workflow.
-- Every workspace is isolated: its own tokens, memory, files and audit log.
+- Each workspace has its own tokens, memory, files and audit log.
 
 Terminal chat and the MCP server are operator paths, and the web app's approval steps do not apply to them: a tool runs when the agent or the MCP client calls it. Use them with accounts you are willing to let an agent change.
 

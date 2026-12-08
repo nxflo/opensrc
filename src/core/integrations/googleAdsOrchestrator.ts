@@ -7,12 +7,13 @@
  *
  * Safety:
  *  - Every spend-capable resource is CREATED paused. A campaign whose brief
- *    says status: 'ENABLED' is then flipped live as the FINAL step of its own
- *    apply (step 6, after budget/targeting/ads all landed) — so a live apply
- *    of an ENABLED brief DOES start spend by itself. Campaigns without
- *    status ENABLED stay paused until a human flips them in the UI.
- *  - dryRun=true uses validateOperations (validateOnly=true) so the
- *    Google Ads API checks the entire payload but creates nothing.
+ *    says status: 'ENABLED' is then flipped to ENABLED as the FINAL step of
+ *    its own apply (step 6, after budget/targeting/ads all landed). Its ad
+ *    groups and ads stay PAUSED, so nothing serves until a human enables
+ *    those in the UI. Campaigns without status ENABLED stay paused too.
+ *  - dryRun=true checks every field locally (validateCampaignSpec) and sends
+ *    only the budget payload to the Google Ads API with validateOnly=true.
+ *    Nothing is created.
  *  - Partial progress is reported via onProgress callback so the
  *    caller (CLI or SPA SSE) can show what succeeded before any error.
  *
